@@ -326,4 +326,49 @@
     }
   });
 
+  
+function doPost(e) {
+  try {
+    const data = JSON.parse(e.postData.contents);
+
+    const sheet = SpreadsheetApp
+      .getActiveSpreadsheet()
+      .getSheetByName("RSVPs");
+
+    const targetSheet = sheet ||
+      SpreadsheetApp.getActiveSpreadsheet().insertSheet("RSVPs");
+
+    if (targetSheet.getLastRow() === 0) {
+      targetSheet.appendRow([
+        "Date Submitted",
+        "Guest Name",
+        "Attendance",
+        "Number of Guests",
+        "Goodwill Message"
+      ]);
+    }
+
+    targetSheet.appendRow([
+      new Date(),
+      data.name || "",
+      data.attendance || "",
+      data.guestCount || "1",
+      data.wish || ""
+    ]);
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ success: true }))
+      .setMimeType(ContentService.MimeType.JSON);
+
+  } catch (error) {
+    return ContentService
+      .createTextOutput(JSON.stringify({
+        success: false,
+        error: String(error)
+      }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+const RSVP_ENDPOINT = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
 })();
