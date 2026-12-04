@@ -372,7 +372,7 @@ img { max-width: 100%; display: block; }
   display: grid;
   place-content: center;
   width: 65px;
-  height: 65px;
+  height: 80px;
   border: 1px solid var(--gold);
   border-radius: 50%;
   color: var(--gold-light);
