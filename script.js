@@ -11,7 +11,7 @@
 
   // Paste your Google Apps Script Web App URL here
   // after deploying the separate Google Apps Script.
-  const RSVP_ENDPOINT = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+  const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbxBnbgRtEqQhsGmSN_ayAsSmDmTBrbEG-z8usS7KUk0JU9_eFKyJLMbV7nEcIrf4inE/exec";
 
   // Wedding date and time (Nigeria time).
   const weddingDate = new Date("2026-12-30T10:00:00+01:00");
